@@ -19,8 +19,6 @@ websockets>=13.1                    # live order status to table + kitchen displ
 python-dotenv>=1.0
 
 # --- Agent orchestration ---
-langgraph>=0.2.50
-langgraph-checkpoint-postgres>=2.0  # durable agent state per table/order session
 langchain-core>=0.3
 langchain-google-genai>=2.0         # Gemini via LangChain — powers the real chatbot agent
 

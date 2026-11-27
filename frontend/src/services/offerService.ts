@@ -48,12 +48,3 @@ export async function createOrUpdateOffer(input: Omit<Offer, "id" | "usedCount" 
   offers.push(offer);
   return offer;
 }
-
-export async function applyOfferCode(code: string, subtotal: number, dishIds: string[]): Promise<{ offer: Offer; discountAmount: number }> {
-  await simulateLatency(null, { ms: 500 });
-  const offer = offers.find((o) => o.code.toLowerCase() === code.toLowerCase().trim());
-  if (!offer) throw new Error("We couldn't find that offer code.");
-  const result = checkOfferEligibility(offer, subtotal, dishIds);
-  if (!result.eligible) throw new Error(result.reason ?? "This offer isn't eligible for your order.");
-  return { offer, discountAmount: result.discountAmount! };
-}

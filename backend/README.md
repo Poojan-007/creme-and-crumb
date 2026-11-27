@@ -16,8 +16,6 @@ cd backend
 alembic upgrade head                   # creates/updates all tables
 python -m app.seed_demo_data           # (optional, once) seeds the app's existing demo customer logins
 python -m app.seed_catalog_data        # (optional, once) seeds the app's existing dish/ingredient catalog
-python -m app.backfill_customization_nutrition  # (only if seed_catalog_data ran before nutrition deltas existed)
-python -m app.backfill_dish_photos     # (only if seed_catalog_data ran before the 26 newer dishes had photos)
 python -m app.seed_staff_data          # (optional, once) seeds the 7 demo staff logins (password: demo1234)
 python -m app.seed_table_data          # (optional, once) seeds the 10 demo tables/QR tokens
 uvicorn app.main:app --reload --port 8000

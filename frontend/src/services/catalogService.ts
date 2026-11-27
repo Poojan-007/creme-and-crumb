@@ -1,21 +1,15 @@
 // Catalog + AI recommendation service.
 // Dish/ingredient reads are now backed by the real FastAPI + database catalog
-// (see /backend) — getAllDishes/getDish/searchDishByText/recommendDishes/
-// findAlternatives all fetch real data. Catalog *writes* (updateDish/
-// createDish, used by the admin catalog page) still mutate the frontend's
-// mock array — there's no backend write endpoint for the catalog yet.
+// (see /backend) — getAllDishes/getDish/findAlternatives all fetch real
+// data (dish search/recommendation for the chatbot now lives server-side,
+// in backend/app/services/chat_catalog.py). Catalog *writes* (updateDish,
+// used by the admin catalog page) still mutate the frontend's mock array —
+// there's no backend write endpoint for the catalog yet.
 import { dishes as mockDishes } from "../mocks/dishes";
 import { ingredients } from "../mocks/ingredients";
 import type { Cuisine, DietaryLabel, Dish, Taste } from "../types";
 import { asset, simulateLatency } from "../lib/utils";
 import { apiGet, apiPost } from "./apiClient";
-
-export interface RecommendationCriteria {
-  budget?: number;
-  tastes?: Taste[];
-  cuisine?: Cuisine;
-  excludeDishIds?: string[];
-}
 
 /** Availability check: a dish is only available if the catalog flag is true
  * AND every required ingredient has enough free stock. Real dishes already
@@ -125,38 +119,6 @@ export async function getDish(id: string): Promise<Dish | undefined> {
   }
 }
 
-const DISH_MATCH_STOPWORDS = new Set([
-  "i", "im", "a", "an", "the", "some", "please", "like", "would", "want", "wanna",
-  "to", "order", "get", "have", "craving", "crave", "for", "me", "my", "and", "or",
-]);
-
-/** Fuzzy direct-dish-request matcher: a casual phrase like "I want a chicken
- * burger" should still resolve to "Crispy Chicken Burger" — exact-substring
- * matching only works when the user types the full catalog name verbatim,
- * which real customers rarely do. Matches on whole-word overlap against each
- * dish's distinctive (non-filler) words, picking the strongest match. */
-function fuzzyFindDishByName(query: string, candidates: Dish[]): Dish | undefined {
-  const queryWords = new Set((query.toLowerCase().match(/[a-z]+/g) ?? []).filter((w) => !DISH_MATCH_STOPWORDS.has(w)));
-  if (queryWords.size === 0) return undefined;
-
-  let best: { dish: Dish; ratio: number } | undefined;
-  for (const dish of candidates) {
-    const nameWords = (dish.name.toLowerCase().match(/[a-z]+/g) ?? []).filter((w) => !DISH_MATCH_STOPWORDS.has(w));
-    if (nameWords.length === 0) continue;
-    const matchedCount = nameWords.filter((w) => queryWords.has(w)).length;
-    const ratio = matchedCount / nameWords.length;
-    if (matchedCount > 0 && ratio >= 0.5 && (!best || ratio > best.ratio)) {
-      best = { dish, ratio };
-    }
-  }
-  return best?.dish;
-}
-
-export async function searchDishByText(query: string): Promise<Dish | undefined> {
-  const all = await getAllDishes();
-  return fuzzyFindDishByName(query, all);
-}
-
 /** Price for one unit of a dish given a chosen portion + selected customization option ids.
  * Client-side only — for instant feedback while the customer is still picking options.
  * Never trusted for the actual order; see validateCustomization for that. */
@@ -206,32 +168,6 @@ export async function validateCustomization(
   return { unitPrice: res.unit_price, nutrition: toNutrition(res.nutrition) };
 }
 
-function scoreDish(dish: Dish, criteria: RecommendationCriteria): number {
-  let score = 0;
-  if (criteria.tastes?.length) {
-    score += dish.tastes.filter((t) => criteria.tastes!.includes(t)).length * 3;
-  }
-  if (criteria.cuisine && dish.cuisine === criteria.cuisine) score += 4;
-  if (dish.tags?.includes("Bestseller")) score += 1;
-  if (dish.tags?.includes("Chef's Pick")) score += 1;
-  return score;
-}
-
-/** Recommends available dishes that fit the budget (a per-dish ceiling for
- * a single recommended item, derived from the user's stated order budget)
- * and ranks by taste/cuisine match. Never invents dishes outside the catalog. */
-export async function recommendDishes(criteria: RecommendationCriteria, limit = 4): Promise<Dish[]> {
-  const all = await getAllDishes();
-  const candidates = all.filter((d) => {
-    if (!d.available) return false;
-    if (criteria.excludeDishIds?.includes(d.id)) return false;
-    if (criteria.budget != null && d.basePrice > criteria.budget) return false;
-    return true;
-  });
-  const ranked = candidates.sort((a, b) => scoreDish(b, criteria) - scoreDish(a, criteria));
-  return ranked.slice(0, limit);
-}
-
 /** Smaller/cheaper alternatives when a requested dish doesn't fit the budget. */
 export async function findAlternatives(dish: Dish, budget?: number, limit = 3): Promise<Dish[]> {
   const all = await getAllDishes();
@@ -253,11 +189,4 @@ export async function updateDish(id: string, patch: Partial<Dish>): Promise<Dish
   if (patch.basePrice != null && (!Number.isFinite(patch.basePrice) || patch.basePrice < 0)) throw new Error("Price must be a valid, non-negative number.");
   mockDishes[index] = { ...mockDishes[index], ...patch };
   return simulateLatency(mockDishes[index], { ms: 450 });
-}
-
-export async function createDish(input: Omit<Dish, "id">): Promise<Dish> {
-  if (input.basePrice < 0) throw new Error("Price cannot be negative.");
-  const dish: Dish = { ...input, id: `d-${Date.now()}` };
-  mockDishes.push(dish);
-  return simulateLatency(dish, { ms: 500 });
 }

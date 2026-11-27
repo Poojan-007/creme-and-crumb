@@ -92,7 +92,3 @@ export async function processTurn(state: ConversationState, userText: string): P
   ]);
   return { state: fromApiState(api.state), messages: api.messages.map(fromApiMessage) };
 }
-
-export function craftingShortcuts(): string[] {
-  return ["I'm craving something spicy", "Something light & healthy", "Surprise me", "I want Pani Puri"];
-}

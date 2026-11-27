@@ -2,11 +2,6 @@ import { availableRewards, redemptions, rewardRules } from "../mocks/rewards";
 import { customers } from "../mocks/customers";
 import { simulateLatency } from "../lib/utils";
 
-export async function getRewardBalance(customerId: string) {
-  const customer = customers.find((c) => c.id === customerId);
-  return simulateLatency(customer?.rewardPoints ?? 0);
-}
-
 export async function getRedemptionHistory(customerId?: string) {
   const list = customerId ? redemptions.filter((r) => r.customerId === customerId) : redemptions;
   return simulateLatency([...list].sort((a, b) => +new Date(b.redeemedAt) - +new Date(a.redeemedAt)));
