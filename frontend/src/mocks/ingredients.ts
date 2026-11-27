@@ -1,0 +1,25 @@
+import type { Ingredient } from "../types";
+
+export const ingredients: Ingredient[] = [
+  { id: "ing-paneer", name: "Paneer", unit: "kg", available: 8.4, reserved: 1.2, reorderThreshold: 3, supplier: "Fresh Dairy Co." },
+  { id: "ing-mozzarella", name: "Mozzarella", unit: "kg", available: 1.1, reserved: 0.4, reorderThreshold: 2, supplier: "Alpine Cheese Imports" },
+  { id: "ing-flour", name: "Refined Flour", unit: "kg", available: 22, reserved: 2, reorderThreshold: 5, supplier: "Golden Mills" },
+  { id: "ing-potato", name: "Potato", unit: "kg", available: 14, reserved: 1.5, reorderThreshold: 4, supplier: "Local Farms Collective" },
+  { id: "ing-tamarind-water", name: "Tamarind Water (Pani Puri)", unit: "L", available: 6, reserved: 0.5, reorderThreshold: 2, supplier: "Chaat Essentials" },
+  { id: "ing-puri", name: "Puri Shells", unit: "pcs", available: 240, reserved: 30, reorderThreshold: 60, supplier: "Chaat Essentials" },
+  { id: "ing-cream", name: "Fresh Cream", unit: "L", available: 3.2, reserved: 0.3, reorderThreshold: 1.5, supplier: "Fresh Dairy Co." },
+  { id: "ing-coffee-beans", name: "Coffee Beans", unit: "kg", available: 5.5, reserved: 0.2, reorderThreshold: 1.5, supplier: "Western Ghats Roasters" },
+  { id: "ing-chocolate", name: "Dark Chocolate", unit: "kg", available: 2.8, reserved: 0.2, reorderThreshold: 1, supplier: "Belgica Imports" },
+  { id: "ing-tomato", name: "Tomato", unit: "kg", available: 9, reserved: 1, reorderThreshold: 3, supplier: "Local Farms Collective" },
+  { id: "ing-bread", name: "Sourdough Bread", unit: "loaves", available: 11, reserved: 1, reorderThreshold: 4, supplier: "Crème & Crumb Bakery" },
+  { id: "ing-milk", name: "Milk", unit: "L", available: 18, reserved: 2, reorderThreshold: 6, supplier: "Fresh Dairy Co." },
+  { id: "ing-sprouts", name: "Mixed Sprouts", unit: "kg", available: 4.5, reserved: 0.3, reorderThreshold: 1.5, supplier: "Local Farms Collective" },
+  { id: "ing-lentils", name: "Black Lentils", unit: "kg", available: 10, reserved: 1, reorderThreshold: 3, supplier: "Local Farms Collective" },
+  { id: "ing-rice", name: "Basmati Rice", unit: "kg", available: 16, reserved: 1.5, reorderThreshold: 4, supplier: "Golden Mills" },
+  { id: "ing-mixed-veg", name: "Mixed Vegetables", unit: "kg", available: 12, reserved: 1, reorderThreshold: 3, supplier: "Local Farms Collective" },
+  { id: "ing-spinach", name: "Spinach", unit: "kg", available: 6, reserved: 0.5, reorderThreshold: 2, supplier: "Local Farms Collective" },
+  { id: "ing-lettuce", name: "Lettuce", unit: "kg", available: 5, reserved: 0.5, reorderThreshold: 1.5, supplier: "Local Farms Collective" },
+  { id: "ing-mushroom", name: "Mushroom", unit: "kg", available: 4, reserved: 0.3, reorderThreshold: 1.5, supplier: "Local Farms Collective" },
+  { id: "ing-mango", name: "Mango Pulp", unit: "L", available: 7, reserved: 0.5, reorderThreshold: 2, supplier: "Local Farms Collective" },
+  { id: "ing-lime", name: "Lime", unit: "kg", available: 4, reserved: 0.3, reorderThreshold: 1, supplier: "Local Farms Collective" },
+];

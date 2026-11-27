@@ -1,0 +1,49 @@
+# Crème & Crumb — AI-Driven Smart Café Management & Autonomous QR Ordering System
+# Python backend only. React frontend deps belong in frontend/package.json.
+#
+#   python3 -m venv venv
+#   source venv/bin/activate
+#   pip install -r requirements.txt
+#
+# Versions are lower bounds, not locks. After the first successful install:
+#   pip freeze > requirements.lock.txt
+
+# --- API layer ---
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.9
+pydantic-settings>=2.6
+email-validator>=2.2                # Pydantic EmailStr validation
+python-multipart>=0.0.12            # menu image uploads
+websockets>=13.1                    # live order status to table + kitchen display
+python-dotenv>=1.0
+
+# --- Agent orchestration ---
+langgraph>=0.2.50
+langgraph-checkpoint-postgres>=2.0  # durable agent state per table/order session
+langchain-core>=0.3
+langchain-google-genai>=2.0         # Gemini via LangChain — powers the real chatbot agent
+
+# --- Persistence ---
+sqlalchemy>=2.0
+alembic>=1.14
+psycopg[binary]>=3.2
+redis>=5.2                          # session cache, order queue, rate limiting
+
+# --- QR ordering ---
+qrcode[pil]>=8.0                    # per-table QR generation
+pillow>=11.0
+
+# --- Auth & security ---
+pyjwt>=2.10
+bcrypt>=4.1                         # password hashing (passlib's wrapper is unmaintained and breaks on bcrypt>=4.1)
+slowapi>=0.1.9                      # throttle anonymous QR-scan traffic
+
+# --- Payments ---
+razorpay>=1.4                       # real (test-mode) payment gateway — order creation + server-side signature verification
+
+# --- Dev & test ---
+pytest>=8.3
+pytest-asyncio>=0.24
+httpx>=0.28
+ruff>=0.8

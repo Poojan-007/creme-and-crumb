@@ -1,0 +1,63 @@
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-cream text-espresso font-sans antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+
+  h1, h2, h3 {
+    @apply font-sans font-extrabold text-espresso;
+  }
+
+  /* Editorial display headings opt in explicitly via .font-serif */
+  .display-heading {
+    @apply font-serif font-normal leading-[1.1] text-espresso;
+  }
+
+  /* Visible focus ring everywhere — accessibility baseline */
+  :focus-visible {
+    outline: 2px solid var(--cc-terracotta);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Data-heavy contexts (tables, tickets, prices) use tabular numerals */
+  .tabular {
+    font-feature-settings: "tnum" 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: var(--cc-butter);
+    color: var(--cc-espresso);
+  }
+}
+
+@layer components {
+  .skeleton {
+    @apply relative overflow-hidden bg-[#F0E4D4] rounded-card;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}

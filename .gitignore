@@ -1,0 +1,16 @@
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Local Node.js toolchain (downloaded directly, no system Node available)
+.tools/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Backend
+backend/*.db
+backend/__pycache__/

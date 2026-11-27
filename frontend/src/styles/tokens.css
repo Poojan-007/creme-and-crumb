@@ -1,0 +1,66 @@
+/**
+ * Design tokens — Crème & Crumb
+ * Mirrors tailwind.config.js colors as CSS variables so non-Tailwind contexts
+ * (inline SVG illustrations, chart libraries, print styles) stay in sync.
+ */
+:root {
+  /* Brand palette */
+  --cc-cream: #FFF5E8;
+  --cc-espresso: #38251D;
+  --cc-terracotta: #D96843;
+  --cc-terracotta-dark: #C05830;
+  --cc-terracotta-light: #E8906F;
+  --cc-butter: #F5CB70;
+  --cc-sage: #A8B995;
+  --cc-strawberry: #EFA9A0;
+  --cc-surface: #FFFCF7;
+  --cc-muted: #82736A;
+  --cc-border: #E8DCCF;
+
+  /* Status */
+  --cc-success: #2F9E5C;
+  --cc-success-bg: #E7F5EC;
+  --cc-warning: #B9770E;
+  --cc-warning-bg: #FBF0DD;
+  --cc-error: #C9402E;
+  --cc-error-bg: #FBEAE7;
+
+  /* Elevation */
+  --cc-shadow-soft: 0 2px 8px rgba(56, 37, 29, 0.06), 0 1px 2px rgba(56, 37, 29, 0.04);
+  --cc-shadow-card: 0 4px 16px rgba(56, 37, 29, 0.08);
+  --cc-shadow-pop: 0 8px 28px rgba(56, 37, 29, 0.14);
+
+  /* Type scale (rem) — operational screens stay modest, hero/editorial moments use display */
+  --cc-fs-caption: 0.75rem;
+  --cc-fs-label: 0.8125rem;
+  --cc-fs-body: 0.9375rem;
+  --cc-fs-body-lg: 1.0625rem;
+  --cc-fs-heading-sm: 1.25rem;
+  --cc-fs-heading-md: 1.625rem;
+  --cc-fs-heading-lg: 2.25rem;
+  --cc-fs-display: 3rem;
+
+  /* Spacing rhythm */
+  --cc-space-1: 0.25rem;
+  --cc-space-2: 0.5rem;
+  --cc-space-3: 0.75rem;
+  --cc-space-4: 1rem;
+  --cc-space-6: 1.5rem;
+  --cc-space-8: 2rem;
+  --cc-space-12: 3rem;
+
+  /* Radii */
+  --cc-radius-sm: 0.5rem;
+  --cc-radius-md: 1rem;
+  --cc-radius-lg: 1.25rem;
+  --cc-radius-pill: 999px;
+}
+
+/* Kitchen display: higher contrast overrides for distance-readability */
+.kitchen-theme {
+  --cc-cream: #1C1410;
+  --cc-surface: #2A1F18;
+  --cc-espresso: #FFF5E8;
+  --cc-muted: #C9B8AC;
+  --cc-border: #4A3A2E;
+}
